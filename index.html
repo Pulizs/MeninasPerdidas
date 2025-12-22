@@ -17,7 +17,10 @@
       href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
     />
     <!-- Google Fonts (Poppins) -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap"
+      rel="stylesheet"
+    />
 
     <title>🆘 Contatos de Emergência</title>
 
@@ -25,13 +28,17 @@
       :root {
         --primary-color: #ff6b6b; /* Cor Coral Suave (Alerta amigável) */
         --bg-gradient: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
-        --card-shadow: 0 10px 20px rgba(0,0,0,0.08);
+        --card-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
       }
 
       body {
-        font-family: 'Poppins', sans-serif;
+        font-family: "Poppins", sans-serif;
         background: #f0f2f5;
-        background-image: radial-gradient(circle at top right, #ffecd2 0%, #fcb69f 100%);
+        background-image: radial-gradient(
+          circle at top right,
+          #ffecd2 0%,
+          #fcb69f 100%
+        );
         min-height: 100vh;
         color: #444;
       }
@@ -80,11 +87,11 @@
         margin-bottom: 5px;
         line-height: 1.2;
       }
-      
+
       .header-subtitle {
         color: #636e72;
         font-size: 0.95rem;
-        background: rgba(255,255,255,0.6);
+        background: rgba(255, 255, 255, 0.6);
         padding: 5px 15px;
         border-radius: 20px;
         display: inline-block;
@@ -108,9 +115,15 @@
       }
 
       /* Cores sutis para identificar o parente */
-      .accent-mae { border-top: 5px solid #ff9ff3; }
-      .accent-pai { border-top: 5px solid #1dd1a1; }
-      .accent-irmaos { border-top: 5px solid #54a0ff; }
+      .accent-mae {
+        border-top: 5px solid #ff9ff3;
+      }
+      .accent-pai {
+        border-top: 5px solid #1dd1a1;
+      }
+      .accent-irmaos {
+        border-top: 5px solid #54a0ff;
+      }
 
       .card-body {
         padding: 25px;
@@ -147,14 +160,18 @@
         gap: 10px;
         margin-bottom: 10px;
         transition: all 0.3s;
-        box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
       }
 
       .btn-whatsapp {
-        background: linear-gradient(45deg, #25D366, #128C7E);
+        background: linear-gradient(45deg, #25d366, #128c7e);
         color: white;
       }
-      .btn-whatsapp:hover { color: white; opacity: 0.9; transform: translateY(-2px); }
+      .btn-whatsapp:hover {
+        color: white;
+        opacity: 0.9;
+        transform: translateY(-2px);
+      }
 
       .btn-phone {
         background: white;
@@ -181,32 +198,70 @@
 
       /* Animação de entrada */
       @keyframes fadeInUp {
-        from { opacity: 0; transform: translateY(20px); }
-        to { opacity: 1; transform: translateY(0); }
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
       }
-      
-      /* Atrasos na animação para efeito cascata */
-      .delay-1 { animation-delay: 0.1s; }
-      .delay-2 { animation-delay: 0.2s; }
-      .delay-3 { animation-delay: 0.3s; }
-      .delay-4 { animation-delay: 0.4s; }
 
+      /* Atrasos na animação para efeito cascata */
+      .delay-1 {
+        animation-delay: 0.1s;
+      }
+      .delay-2 {
+        animation-delay: 0.2s;
+      }
+      .delay-3 {
+        animation-delay: 0.3s;
+      }
+      .delay-4 {
+        animation-delay: 0.4s;
+      }
     </style>
   </head>
   <body>
-
     <div class="app-container px-3">
-      
       <!-- Cabeçalho com Foto -->
       <header class="profile-header">
-        <div class="profile-img-container">
-          <div class="profile-img">
-            <img src="./images/kaila.jpeg" class="profile-img" alt="Foto da Criança">
-          </div>
-        </div>
-        <div class="profile-img-container">
-          <div class="profile-img">
-            <img src="./images/luiza.jpeg" class="profile-img" alt="Foto da Criança">
+        <div class="col">
+          <div class="row">
+            <div class="col">
+              <div class="profile-img-container">
+                <div class="profile-img">
+                  <img
+                    src="./images/kaila.jpeg"
+                    class="profile-img"
+                    alt="Foto da Criança"
+                  />
+                </div>
+              </div>
+            </div>
+            <div class="col">
+              <div class="profile-img-container">
+                <div class="profile-img">
+                  <img
+                    src="./images/luiza.jpeg"
+                    class="profile-img"
+                    alt="Foto da Criança"
+                  />
+                </div>
+              </div>
+            </div>
+            <div class="col">
+              <div class="profile-img-container">
+                <div class="profile-img">
+                  <img
+                    src="./images/sophia.jpeg"
+                    class="profile-img"
+                    alt="Foto da Criança"
+                  />
+                </div>
+              </div>
+            </div>
           </div>
         </div>
         <h1 class="header-title">Olá, estou perdida!</h1>
@@ -217,26 +272,29 @@
       <div class="alert-box shadow-sm">
         <i class="bi bi-geo-alt-fill text-warning fs-4"></i>
         <div>
-          <strong>Dica Importante:</strong><br>
-          Ao ligar, informe um ponto de referência próximo (Ex: Barraca Azul, Posto de Salva-vidas).
+          <strong>Dica Importante:</strong><br />
+          Ao ligar, informe um ponto de referência próximo (Ex: Barraca Azul,
+          Posto de Salva-vidas).
         </div>
       </div>
 
       <!-- Lista de Contatos -->
       <div class="row g-3">
-        
         <!-- MÃE -->
         <div class="col-12 col-md-6 delay-1">
           <div class="contact-card accent-mae">
             <div class="card-body">
               <span class="role-label">Mãe (Principal)</span>
               <div class="name-label">Maria Leal</div>
-              
+
               <a href="tel:+5541991796880" class="btn btn-custom btn-phone">
                 <i class="bi bi-telephone-fill"></i> Ligar Agora
               </a>
-              
-              <a href="https://wa.me/5541991796880?text=Ol%C3%A1,%20encontrei%20a%20sua%20filha!%20Por%20favor,%20me%20responda." class="btn btn-custom btn-whatsapp">
+
+              <a
+                href="https://wa.me/5541991796880?text=Ol%C3%A1,%20encontrei%20a%20sua%20filha!%20Por%20favor,%20me%20responda."
+                class="btn btn-custom btn-whatsapp"
+              >
                 <i class="bi bi-whatsapp"></i> Chamar no WhatsApp
               </a>
             </div>
@@ -249,12 +307,15 @@
             <div class="card-body">
               <span class="role-label">Pai</span>
               <div class="name-label">Augusto Cruz</div>
-              
+
               <a href="tel:+5541991934404" class="btn btn-custom btn-phone">
                 <i class="bi bi-telephone-fill"></i> Ligar Agora
               </a>
-              
-              <a href="https://wa.me/5541991934404?text=Ol%C3%A1,%20encontrei%20a%20sua%20filha!%20Por%20favor,%20me%20responda." class="btn btn-custom btn-whatsapp">
+
+              <a
+                href="https://wa.me/5541991934404?text=Ol%C3%A1,%20encontrei%20a%20sua%20filha!%20Por%20favor,%20me%20responda."
+                class="btn btn-custom btn-whatsapp"
+              >
                 <i class="bi bi-whatsapp"></i> Chamar no WhatsApp
               </a>
             </div>
@@ -267,12 +328,15 @@
             <div class="card-body">
               <span class="role-label">Irmão</span>
               <div class="name-label">Pedro Cruz</div>
-              
+
               <a href="tel:+5541992889109" class="btn btn-custom btn-phone">
                 <i class="bi bi-telephone-fill"></i> Ligar Agora
               </a>
-              
-              <a href="https://wa.me/5541992889109?text=Ol%C3%A1,%20encontrei%20a%20sua%20irm%C3%A3!%20Por%20favor,%20me%20responda." class="btn btn-custom btn-whatsapp">
+
+              <a
+                href="https://wa.me/5541992889109?text=Ol%C3%A1,%20encontrei%20a%20sua%20irm%C3%A3!%20Por%20favor,%20me%20responda."
+                class="btn btn-custom btn-whatsapp"
+              >
                 <i class="bi bi-whatsapp"></i> Chamar no WhatsApp
               </a>
             </div>
@@ -285,29 +349,31 @@
             <div class="card-body">
               <span class="role-label">Irmã</span>
               <div class="name-label">Letícia Cruz</div>
-              
+
               <a href="tel:+5561991481642" class="btn btn-custom btn-phone">
                 <i class="bi bi-telephone-fill"></i> Ligar Agora
               </a>
-              
-              <a href="https://wa.me/5561991481642?text=Ol%C3%A1,%20encontrei%20a%20sua%20irm%C3%A3!%20Por%20favor,%20me%20responda." class="btn btn-custom btn-whatsapp">
+
+              <a
+                href="https://wa.me/5561991481642?text=Ol%C3%A1,%20encontrei%20a%20sua%20irm%C3%A3!%20Por%20favor,%20me%20responda."
+                class="btn btn-custom btn-whatsapp"
+              >
                 <i class="bi bi-whatsapp"></i> Chamar no WhatsApp
               </a>
             </div>
           </div>
         </div>
-
       </div>
 
-      <div class="text-center mt-4 text-muted" style="opacity: 0.7; font-size: 0.8rem;">
+      <div
+        class="text-center mt-4 text-muted"
+        style="opacity: 0.7; font-size: 0.8rem"
+      >
         <p>Agradecemos imensamente sua ajuda ❤️</p>
       </div>
-
     </div>
 
     <!-- Bootstrap JS -->
-    <script
-      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
-    ></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   </body>
 </html>

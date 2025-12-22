@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Ajuda - Criança Perdida" />
+    <meta name="theme-color" content="#ff6b6b" />
+
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Bootstrap Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+    <!-- Google Fonts (Poppins) -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <title>🆘 Contatos de Emergência</title>
+
+    <style>
+      :root {
+        --primary-color: #ff6b6b; /* Cor Coral Suave (Alerta amigável) */
+        --bg-gradient: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+        --card-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background: #f0f2f5;
+        background-image: radial-gradient(
+          circle at top right,
+          #ffecd2 0%,
+          #fcb69f 100%
+        );
+        min-height: 100vh;
+        color: #444;
+      }
+
+      /* Container Centralizado Estilo App */
+      .app-container {
+        max-width: 600px;
+        margin: 0 auto;
+        padding-bottom: 40px;
+      }
+
+      /* Cabeçalho com Foto */
+      .profile-header {
+        text-align: center;
+        padding-top: 40px;
+        padding-bottom: 20px;
+      }
+
+      .profile-img-container {
+        width: 140px;
+        height: 140px;
+        margin: 0 auto 20px;
+        background-color: white;
+        border-radius: 50%;
+        padding: 5px;
+        box-shadow: 0 8px 25px rgba(255, 107, 107, 0.4);
+        position: relative;
+      }
+
+      .profile-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 50%;
+        background-color: #eee; /* Cor de fundo caso não tenha foto */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3rem;
+        color: #ccc;
+      }
+
+      .header-title {
+        font-weight: 800;
+        color: #2d3436;
+        margin-bottom: 5px;
+        line-height: 1.2;
+      }
+
+      .header-subtitle {
+        color: #636e72;
+        font-size: 0.95rem;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 5px 15px;
+        border-radius: 20px;
+        display: inline-block;
+        backdrop-filter: blur(5px);
+      }
+
+      /* Estilo dos Cards */
+      .contact-card {
+        background: rgba(255, 255, 255, 0.95);
+        border: none;
+        border-radius: 24px;
+        box-shadow: var(--card-shadow);
+        margin-bottom: 20px;
+        overflow: hidden;
+        transition: transform 0.2s;
+        animation: fadeInUp 0.6s ease-out backwards;
+      }
+
+      .contact-card:active {
+        transform: scale(0.98);
+      }
+
+      /* Cores sutis para identificar o parente */
+      .accent-mae {
+        border-top: 5px solid #ff9ff3;
+      }
+      .accent-pai {
+        border-top: 5px solid #1dd1a1;
+      }
+      .accent-irmaos {
+        border-top: 5px solid #54a0ff;
+      }
+
+      .card-body {
+        padding: 25px;
+        text-align: center;
+      }
+
+      .role-label {
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        font-weight: 600;
+        color: #b2bec3;
+        margin-bottom: 5px;
+        display: block;
+      }
+
+      .name-label {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: #2d3436;
+        margin-bottom: 20px;
+      }
+
+      /* Botões Modernos */
+      .btn-custom {
+        border-radius: 50px;
+        padding: 12px 20px;
+        font-weight: 600;
+        width: 100%;
+        border: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin-bottom: 10px;
+        transition: all 0.3s;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+      }
+
+      .btn-whatsapp {
+        background: linear-gradient(45deg, #25d366, #128c7e);
+        color: white;
+      }
+      .btn-whatsapp:hover {
+        color: white;
+        opacity: 0.9;
+        transform: translateY(-2px);
+      }
+
+      .btn-phone {
+        background: white;
+        color: #2d3436;
+        border: 2px solid #dfe6e9;
+      }
+      .btn-phone:hover {
+        background: #f1f2f6;
+        border-color: #b2bec3;
+      }
+
+      /* Alerta de Localização */
+      .alert-box {
+        background: #fff3cd;
+        border-left: 5px solid #ffc107;
+        padding: 15px;
+        border-radius: 12px;
+        font-size: 0.9rem;
+        margin-bottom: 30px;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+
+      /* Animação de entrada */
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Atrasos na animação para efeito cascata */
+      .delay-1 {
+        animation-delay: 0.1s;
+      }
+      .delay-2 {
+        animation-delay: 0.2s;
+      }
+      .delay-3 {
+        animation-delay: 0.3s;
+      }
+      .delay-4 {
+        animation-delay: 0.4s;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app-container px-3">
+      <!-- Cabeçalho com Foto -->
+      <header class="profile-header">
+        <div class="col">
+          <div class="row">
+            <div class="col">
+              <div class="profile-img-container">
+                <div class="profile-img">
+                  <img
+                    src="../images/sophia.jpeg"
+                    class="profile-img"
+                    alt="Foto da Criança"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <h1 class="header-title">Olá, estou perdida!</h1>
+        <p class="header-subtitle">Por favor, ligue para minha família.</p>
+      </header>
+
+      <!-- Alerta de Dica -->
+      <div class="alert-box shadow-sm">
+        <i class="bi bi-geo-alt-fill text-warning fs-4"></i>
+        <div>
+          <strong>Dica Importante:</strong><br />
+          Ao ligar, informe um ponto de referência próximo (Ex: Barraca Azul,
+          Posto de Salva-vidas).
+        </div>
+      </div>
+
+      <!-- Lista de Contatos -->
+      <div class="row g-3">
+        <!-- MÃE -->
+        <div class="col-12 col-md-6 delay-1">
+          <div class="contact-card accent-mae">
+            <div class="card-body">
+              <span class="role-label">Mãe (Principal)</span>
+              <div class="name-label">Maria Leal</div>
+
+              <a href="tel:+5541991796880" class="btn btn-custom btn-phone">
+                <i class="bi bi-telephone-fill"></i> Ligar Agora
+              </a>
+
+              <a
+                href="https://wa.me/5541991796880?text=Ol%C3%A1,%20encontrei%20a%20sua%20filha!%20Por%20favor,%20me%20responda."
+                class="btn btn-custom btn-whatsapp"
+              >
+                <i class="bi bi-whatsapp"></i> Chamar no WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- PAI -->
+        <div class="col-12 col-md-6 delay-2">
+          <div class="contact-card accent-pai">
+            <div class="card-body">
+              <span class="role-label">Pai</span>
+              <div class="name-label">Augusto Cruz</div>
+
+              <a href="tel:+5541991934404" class="btn btn-custom btn-phone">
+                <i class="bi bi-telephone-fill"></i> Ligar Agora
+              </a>
+
+              <a
+                href="https://wa.me/5541991934404?text=Ol%C3%A1,%20encontrei%20a%20sua%20filha!%20Por%20favor,%20me%20responda."
+                class="btn btn-custom btn-whatsapp"
+              >
+                <i class="bi bi-whatsapp"></i> Chamar no WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- IRMÃO -->
+        <div class="col-12 col-md-6 delay-3">
+          <div class="contact-card accent-irmaos">
+            <div class="card-body">
+              <span class="role-label">Irmão</span>
+              <div class="name-label">Pedro Cruz</div>
+
+              <a href="tel:+5541992889109" class="btn btn-custom btn-phone">
+                <i class="bi bi-telephone-fill"></i> Ligar Agora
+              </a>
+
+              <a
+                href="https://wa.me/5541992889109?text=Ol%C3%A1,%20encontrei%20a%20sua%20irm%C3%A3!%20Por%20favor,%20me%20responda."
+                class="btn btn-custom btn-whatsapp"
+              >
+                <i class="bi bi-whatsapp"></i> Chamar no WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- IRMÃ -->
+        <div class="col-12 col-md-6 delay-4">
+          <div class="contact-card accent-irmaos">
+            <div class="card-body">
+              <span class="role-label">Irmã</span>
+              <div class="name-label">Letícia Cruz</div>
+
+              <a href="tel:+5561991481642" class="btn btn-custom btn-phone">
+                <i class="bi bi-telephone-fill"></i> Ligar Agora
+              </a>
+
+              <a
+                href="https://wa.me/5561991481642?text=Ol%C3%A1,%20encontrei%20a%20sua%20irm%C3%A3!%20Por%20favor,%20me%20responda."
+                class="btn btn-custom btn-whatsapp"
+              >
+                <i class="bi bi-whatsapp"></i> Chamar no WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="text-center mt-4 text-muted"
+        style="opacity: 0.7; font-size: 0.8rem"
+      >
+        <p>Agradecemos imensamente sua ajuda ❤️</p>
+      </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
